@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# React
+node_modules/
+frontend/dist/
+frontend/.env.local
+
+# ML datasets and models
+data/
+datasets/
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.onnx
+
+# Editor and OS
+.vscode/
+.DS_Store
