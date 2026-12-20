@@ -101,4 +101,5 @@ watchfiles==1.3.0
 websockets==17.2
 xxhash==4.0.2
 zstandard==0.25.0
-google-authgoogle-genai
+google-auth
+google-genai
