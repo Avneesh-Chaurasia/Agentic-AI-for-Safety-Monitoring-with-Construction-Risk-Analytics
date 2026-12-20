@@ -1,184 +1,534 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* ========================================
+   ConstructSafe AI — App.css
+   Global application styles
+======================================== */
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #edf2fa;
+  background: #080d16;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+  --app-bg: #080d16;
+  --app-panel: #101827;
+  --app-panel-soft: #121d2d;
+  --app-text: #edf2fa;
+  --app-muted: #9aa8bb;
+  --app-border: rgba(157, 177, 204, 0.15);
+  --app-accent: #f97316;
+  --app-accent-light: #fb923c;
+  --app-success: #34d399;
+  --app-danger: #f87171;
+  --app-warning: #fbbf24;
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+* {
+  box-sizing: border-box;
 }
 
-#center {
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: "DM Sans", sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+}
+
+::selection {
+  color: #ffffff;
+  background: rgba(249, 115, 22, 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--app-accent-light);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   Application layout
+======================================== */
+
+.app {
+  min-height: 100vh;
+  background: var(--app-bg);
+}
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.app-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+/* ========================================
+   Reusable typography
+======================================== */
+
+.page-title {
+  margin-bottom: 8px;
+  color: #f5f7fb;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.page-description {
+  max-width: 720px;
+  margin-bottom: 0;
+  color: var(--app-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.section-title {
+  margin-bottom: 8px;
+  color: #eaf0f8;
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.section-description {
+  color: var(--app-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   Reusable buttons
+======================================== */
+
+.app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.app-button:hover {
+  transform: translateY(-1px);
+}
+
+.app-button-primary {
+  color: #ffffff;
+  background: var(--app-accent);
+}
+
+.app-button-primary:hover {
+  background: #ea690d;
+}
+
+.app-button-secondary {
+  color: var(--app-text);
+  border-color: var(--app-border);
+  background: var(--app-panel);
+}
+
+.app-button-secondary:hover {
+  border-color: rgba(157, 177, 204, 0.35);
+  background: var(--app-panel-soft);
+}
+
+.app-button-danger {
+  color: #ffffff;
+  background: #dc2626;
+}
+
+.app-button-danger:hover {
+  background: #b91c1c;
+}
+
+/* ========================================
+   Reusable cards
+======================================== */
+
+.app-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  background: var(--app-panel);
+}
+
+.app-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.app-card-title {
+  margin-bottom: 5px;
+  color: #eaf0f8;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.app-card-subtitle {
+  margin-bottom: 0;
+  color: var(--app-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   Status badges
+======================================== */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-success {
+  color: var(--app-success);
+  border-color: rgba(52, 211, 153, 0.18);
+  background: rgba(52, 211, 153, 0.09);
+}
+
+.status-warning {
+  color: var(--app-warning);
+  border-color: rgba(251, 191, 36, 0.18);
+  background: rgba(251, 191, 36, 0.09);
+}
+
+.status-danger {
+  color: var(--app-danger);
+  border-color: rgba(248, 113, 113, 0.18);
+  background: rgba(248, 113, 113, 0.09);
+}
+
+.status-neutral {
+  color: #aab8ca;
+  border-color: var(--app-border);
+  background: rgba(157, 177, 204, 0.07);
+}
+
+/* ========================================
+   Form controls
+======================================== */
+
+.app-input,
+.app-select,
+.app-textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+  border-radius: 9px;
+  background: #0b1220;
+  font-size: 13px;
+  transition: border-color 0.2s ease;
+}
+
+.app-input::placeholder,
+.app-textarea::placeholder {
+  color: #718096;
+}
+
+.app-input:focus,
+.app-select:focus,
+.app-textarea:focus {
+  border-color: var(--app-accent);
+  outline: none;
+}
+
+.app-textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.app-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #dce5f1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ========================================
+   Tables
+======================================== */
+
+.app-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+}
+
+.app-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.app-table th,
+.app-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--app-border);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.app-table th {
+  color: #9aa8bb;
+  background: #111b2a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.app-table td {
+  color: #dce5f1;
+}
+
+.app-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.app-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ========================================
+   Empty and loading states
+======================================== */
+
+.app-empty-state {
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 28px;
+  color: var(--app-muted);
+  text-align: center;
+}
 
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
+.app-empty-state h3 {
+  margin: 14px 0 7px;
+  color: #eaf0f8;
+  font-size: 16px;
+}
+
+.app-empty-state p {
+  max-width: 420px;
+  margin-bottom: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 180px;
+  color: var(--app-muted);
+  font-size: 13px;
+}
+
+.app-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--app-border);
+  border-top-color: var(--app-accent);
+  border-radius: 50%;
+  animation: app-spin 0.8s linear infinite;
+}
+
+@keyframes app-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
+/* ========================================
+   Scrollbars
+======================================== */
 
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #344155 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #344155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #52627a;
+}
+
+/* ========================================
+   Responsive layout
+======================================== */
+
+@media (max-width: 1024px) {
+  .page-container {
+    padding: 24px 20px;
   }
 
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
+  .app-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 20px 16px;
   }
 
-  @media (max-width: 1024px) {
+  .page-title {
+    font-size: 25px;
+  }
+
+  .app-card-header {
     flex-direction: column;
-    text-align: center;
+    align-items: stretch;
+  }
+
+  .app-button {
+    min-height: 42px;
+  }
+
+  .app-table th,
+  .app-table td {
+    padding: 12px;
   }
 }
 
-#docs {
-  border-right: 1px solid var(--border);
+@media (max-width: 480px) {
+  .page-container {
+    padding: 16px 12px;
+  }
 
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
+  .page-title {
+    font-size: 23px;
+  }
+
+  .page-description {
+    font-size: 13px;
+  }
+
+  .app-card {
+    padding: 14px;
+    border-radius: 11px;
+  }
+
+  .app-button {
+    width: 100%;
   }
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
