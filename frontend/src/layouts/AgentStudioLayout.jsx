@@ -1,3 +1,4 @@
+import { useState, useEffect, useRef } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -16,7 +17,6 @@ import {
   ChevronDown,
   LogOut,
 } from "lucide-react";
-import { useState } from "react";
 import { useAuth } from "../context/AuthContext.jsx";
 
 const navigation = [
@@ -56,6 +56,32 @@ const navigation = [
 export default function AgentStudioLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+
+  const profileRef = useRef(null);
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target)
+      ) {
+        setProfileOpen(false);
+      }
+    };
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setProfileOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
@@ -711,7 +737,10 @@ export default function AgentStudioLayout() {
           </div>
 
           {/* Account details and dropdown */}
-          <div className="agent-studio-account-wrap">
+          <div 
+            className="agent-studio-account-wrap" 
+            ref={profileRef}
+          >
             <button
               type="button"
               className={`agent-studio-account-button ${
