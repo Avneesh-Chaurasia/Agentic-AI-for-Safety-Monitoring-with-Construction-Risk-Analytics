@@ -118,9 +118,9 @@ flowchart TD
 </p>
 
 <p align="center">
-  <img src="./Images/result1.png" width="48%" />
-  <img src="./Images/result2.png" width="48%" />
-  <img src="./Images/result3.png" width="48%" />
+  <img src="./Images/result1.jpeg" width="48%" />
+  <img src="./Images/result2.jpg" width="48%" />
+  <img src="./Images/result3.jpg" width="48%" />
 </p>
 
 ## 🛠️ Technology Stack
