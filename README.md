@@ -100,6 +100,29 @@ flowchart TD
 
 ---
 
+## Project Screenshots
+
+<p align="center">
+  <img src="./Images/admin_dashboard.png" width="48%" />
+  <img src="./Images/project&site.png" width="48%" />
+</p>
+
+<p align="center">
+  <img src="./Images/safety-check.png" width="48%" />
+  <img src="./Images/AIChat.png" width="48%" />
+</p>
+
+<p align="center">
+  <img src="./Images/agent_dashboard.png" width="48%" />
+  <img src="./Images/NewInspection.png" width="48%" />
+</p>
+
+<p align="center">
+  <img src="./Images/result1.png" width="48%" />
+  <img src="./Images/result2.png" width="48%" />
+  <img src="./Images/result3.png" width="48%" />
+</p>
+
 ## 🛠️ Technology Stack
 
 ### Frontend
