@@ -66,7 +66,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://agentic-ai-for-safety-monitoring-with-construction-luwbpb814.vercel.app/"
+        "https://agentic-ai-for-safety-monitoring-wi.vercel.app/"
     ],
     allow_credentials=True,
     allow_methods=["*"],
