@@ -416,86 +416,84 @@ export default function DashboardHome() {
     )[0] || null;
   }, [inspections]);
 
-  /* -----------------------------------------------------
-     LOAD COMPLIANCE REQUIREMENTS FROM THE COMPLIANCE MODULE
-     Keep the Dashboard connected to the same API/data source
-     used by the Compliance page.
-  ----------------------------------------------------- */
-
   useEffect(() => {
-    let cancelled = false;
+  let cancelled = false;
 
-    async function loadCompliance() {
-      setComplianceRequirements([]);
+  async function loadCompliance() {
+    setComplianceLoading(true);
 
-      const inspectionId = getInspectionDatabaseId(latestInspection);
+    try {
+      // Fetch all saved inspections
+      const response = await apiRequest(
+        `${API_BASE_URL}/api/inspections/`
+      );
 
-      if (inspectionId == null) {
-        setComplianceLoading(false);
-        setDataErrors((current) => {
-          const updated = { ...current };
-          delete updated.compliance;
-          return updated;
-        });
-        return;
-      }
+      const inspectionList = Array.isArray(response)
+        ? response
+        : response?.inspections || [];
 
-      setComplianceLoading(true);
+      // Fetch compliance requirements for every inspection
+      const results = await Promise.allSettled(
+        inspectionList.map(async (inspection) => {
+          const inspectionId =
+            inspection.id ?? inspection.inspection_id;
 
-      try {
-        const params = new URLSearchParams({
-          inspection_id: String(inspectionId),
-        });
+          if (inspectionId == null) return [];
 
-        if (latestInspection?.project_id != null) {
-          params.set("project_id", String(latestInspection.project_id));
-        }
+          const params = new URLSearchParams({
+            inspection_id: String(inspectionId),
+          });
 
-        const response = await apiRequest(
-          `${API_BASE_URL}/api/compliance/?${params.toString()}`
-        );
+          if (inspection.project_id != null) {
+            params.set("project_id", String(inspection.project_id));
+          }
 
-        if (!cancelled) {
-          setComplianceRequirements(
-            Array.isArray(response?.requirements)
-              ? response.requirements
-              : []
+          const data = await apiRequest(
+            `${API_BASE_URL}/api/compliance/?${params.toString()}`
           );
 
-          setDataErrors((current) => {
-            const updated = { ...current };
-            delete updated.compliance;
-            return updated;
-          });
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setComplianceRequirements([]);
-
-          setDataErrors((current) => ({
-            ...current,
-            compliance:
-              err?.message ||
-              "Unable to load compliance requirements.",
+          return (data?.requirements || []).map((item) => ({
+            ...item,
+            inspection_id: inspectionId,
           }));
-        }
-      } finally {
-        if (!cancelled) {
-          setComplianceLoading(false);
-        }
+        })
+      );
+
+      if (cancelled) return;
+
+      const allRequirements = results.flatMap((result) =>
+        result.status === "fulfilled" ? result.value : []
+      );
+
+      setComplianceRequirements(allRequirements);
+
+      setDataErrors((current) => {
+        const updated = { ...current };
+        delete updated.compliance;
+        return updated;
+      });
+
+    } catch (error) {
+      if (!cancelled) {
+        setDataErrors((current) => ({
+          ...current,
+          compliance:
+            error?.message || "Unable to load compliance data.",
+        }));
+      }
+    } finally {
+      if (!cancelled) {
+        setComplianceLoading(false);
       }
     }
+  }
 
-    loadCompliance();
+  loadCompliance();
 
-    return () => {
-      cancelled = true;
-    };
-  }, [
-    latestInspection?.id,
-    latestInspection?.inspection_id,
-    latestInspection?.project_id,
-  ]);
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   /* -----------------------------------------------------
      CALCULATE DASHBOARD METRICS

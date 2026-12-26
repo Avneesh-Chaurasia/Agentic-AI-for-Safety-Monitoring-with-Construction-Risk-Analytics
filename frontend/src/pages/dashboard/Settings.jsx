@@ -757,11 +757,6 @@ export default function Settings() {
               </button>
             ))}
           </nav>
-
-          <div className="st-sidebar-footer">
-            <span className="st-demo-dot" />
-            Demo workspace
-          </div>
         </aside>
 
         <form className="dh-card st-content" onSubmit={saveSettings}>
