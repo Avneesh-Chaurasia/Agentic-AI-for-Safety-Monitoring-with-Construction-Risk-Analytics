@@ -122,8 +122,8 @@ flowchart TD
 <table>
   <tr>
     <th align="center">Original Image</th>
-    <th align="center">Hazard Analysis</th>
-    <th align="center">Risk Assessment</th>
+    <th align="center">YOLO Inspection Image</th>
+    <th align="center">PPE Inspection Image</th>
   </tr>
   <tr>
     <td align="center">
