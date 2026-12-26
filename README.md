@@ -117,11 +117,26 @@ flowchart TD
   <img src="./Images/NewInspection.png" width="48%" />
 </p>
 
-<p align="center">
-  <img src="./Images/result1.jpeg" width="48%" />
-  <img src="./Images/result2.jpg" width="48%" />
-  <img src="./Images/result3.jpg" width="48%" />
-</p>
+<h3 align="center">Inspection Results</h3>
+
+<table>
+  <tr>
+    <th align="center">Original Image</th>
+    <th align="center">Hazard Analysis</th>
+    <th align="center">Risk Assessment</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="./Images/result1.jpeg" width="100%" />
+    </td>
+    <td align="center">
+      <img src="./Images/result2.jpg" width="100%" />
+    </td>
+    <td align="center">
+      <img src="./Images/result3.jpg" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ## 🛠️ Technology Stack
 
