@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from sqlalchemy import create_engine
@@ -8,20 +9,39 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 # Database Configuration
 # --------------------------------------------------
 
-# Get the backend directory path
 BASE_DIR = Path(__file__).resolve().parents[1]
 
-# SQLite database file path
-DATABASE_URL = f"sqlite:///{BASE_DIR / 'constructsafe.db'}"
+# Use Neon when DATABASE_URL is set.
+# Otherwise, use the existing local SQLite database.
+DATABASE_URL = os.getenv("DATABASE_URL") or (
+    f"sqlite:///{BASE_DIR / 'constructsafe.db'}"
+)
+
+# Use the psycopg2 driver for PostgreSQL.
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgres://", "postgresql+psycopg2://", 1
+    )
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://", "postgresql+psycopg2://", 1
+    )
 
 
 # --------------------------------------------------
 # Database Engine
 # --------------------------------------------------
 
+connect_args = (
+    {"check_same_thread": False}
+    if DATABASE_URL.startswith("sqlite")
+    else {}
+)
+
 engine = create_engine(
     DATABASE_URL,
-    connect_args={"check_same_thread": False},
+    connect_args=connect_args,
+    pool_pre_ping=True,
 )
 
 
@@ -48,12 +68,7 @@ Base = declarative_base()
 # --------------------------------------------------
 
 def get_db():
-    """
-    Provide a database session to API endpoints
-    and close it after the request finishes.
-    """
     db = SessionLocal()
-
     try:
         yield db
     finally:

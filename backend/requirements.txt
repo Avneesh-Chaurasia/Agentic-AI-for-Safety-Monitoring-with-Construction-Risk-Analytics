@@ -103,3 +103,4 @@ xxhash==4.0.2
 zstandard==0.25.0
 google-auth
 google-genai
+psycopg2-binary
