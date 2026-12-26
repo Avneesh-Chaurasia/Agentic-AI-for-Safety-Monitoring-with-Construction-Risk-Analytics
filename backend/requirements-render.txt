@@ -24,3 +24,5 @@ tenacity==9.1.4
 
 google-auth
 google-genai
+
+psycopg2-binary
